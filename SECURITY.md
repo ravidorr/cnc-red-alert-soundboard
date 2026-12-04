@@ -6,7 +6,7 @@ Security fixes are provided for the latest release only.
 
 | Version | Supported |
 | ------- | --------- |
-| 3.2.30 | ✓ |
+| 3.2.31 | ✓ |
 | Earlier releases | ✘ |
 
 ## Reporting a Vulnerability
