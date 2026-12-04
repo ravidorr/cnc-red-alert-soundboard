@@ -4,6 +4,15 @@ All notable changes to the C&C Red Alert Soundboard are documented here. The
 format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project uses [Semantic Versioning](https://semver.org/).
 
+## [3.2.31] - 2026-12-04
+
+### Security
+
+- Raised the `minimatch` override from 11.0.3 to 11.0.10 to pick up the fix for
+  the quadratic compile time on long wildcard patterns (GHSA-cf2h-pxjq-68xw,
+  Dependabot alert 51). The package is only used by dev tooling, so the shipped
+  app is unaffected (#64).
+
 ## [3.2.30] - 2026-11-28
 
 ### Changed
