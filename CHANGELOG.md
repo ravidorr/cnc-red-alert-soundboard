@@ -4,6 +4,16 @@ All notable changes to the C&C Red Alert Soundboard are documented here. The
 format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project uses [Semantic Versioning](https://semver.org/).
 
+## [3.2.32] - 2026-12-04
+
+### Security
+
+- Added a `glob` override at 14.0.6 for the `ignore` pattern brace-expansion
+  limit (GHSA-qxr8-q827-836c, Dependabot alert 49) and refreshed the lockfile
+  to pick up the `ws` 8.22.3+ fix for the unbounded pong response DoS
+  (GHSA-37g9-w4hg-h9qr). Both packages are dev tooling only, so the shipped
+  app is unaffected.
+
 ## [3.2.31] - 2026-12-04
 
 ### Security
