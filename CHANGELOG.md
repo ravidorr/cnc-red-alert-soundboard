@@ -4,6 +4,15 @@ All notable changes to the C&C Red Alert Soundboard are documented here. The
 format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project uses [Semantic Versioning](https://semver.org/).
 
+## [3.2.33] - 2026-12-06
+
+### Changed
+
+- Updated Storybook to 11.0.1 (`storybook` and `@storybook/html-vite`, #69 and
+  #70). Both packages are bumped together because `@storybook/html-vite`
+  peer-depends on the matching `storybook` major. Dev tooling only, so the
+  shipped app is unaffected.
+
 ## [3.2.32] - 2026-12-04
 
 ### Security
