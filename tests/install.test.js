@@ -17,7 +17,9 @@ import {
     showUpdateAvailableNotification,
     hideUpdateNotification,
     getSwRegistration,
+    showInstallPromptAfterPlays,
 } from '../js/install.js';
+import { addToRecentlyPlayed } from '../js/recently-played.js';
 
 describe('Install Functions', () => {
     beforeEach(() => {
@@ -159,8 +161,7 @@ describe('Install Functions', () => {
             expect(mockEvent.preventDefault).toHaveBeenCalled();
         });
 
-        test('should show install prompt after delay when not dismissed', () => {
-            jest.useFakeTimers();
+        test('should not show install prompt before enough sounds are played', () => {
             window.matchMedia = jest.fn().mockReturnValue({ matches: false });
             localStorage.removeItem('installPromptDismissed');
             setupInstallPrompt();
@@ -170,15 +171,71 @@ describe('Install Functions', () => {
             };
             window.dispatchEvent(Object.assign(new Event('beforeinstallprompt'), mockEvent));
 
-            // Fast-forward past the 2000ms delay
-            jest.advanceTimersByTime(2100);
+            // Two sounds played, one short of the threshold
+            state.recentlyPlayed = ['a.wav', 'b.wav'];
+            showInstallPromptAfterPlays();
 
+            expect(elements.installPrompt.classList.contains('visible')).toBe(false);
+        });
+
+        test('should show install prompt after enough sounds are played', () => {
+            window.matchMedia = jest.fn().mockReturnValue({ matches: false });
+            localStorage.removeItem('installPromptDismissed');
+            setupInstallPrompt();
+
+            const mockEvent = {
+                preventDefault: jest.fn(),
+            };
+            window.dispatchEvent(Object.assign(new Event('beforeinstallprompt'), mockEvent));
+
+            // Not shown on arrival
+            expect(elements.installPrompt.classList.contains('visible')).toBe(false);
+
+            addToRecentlyPlayed('allies_1_affirmative.wav');
+            addToRecentlyPlayed('soviet_1_affirmative.wav');
+            expect(elements.installPrompt.classList.contains('visible')).toBe(false);
+
+            addToRecentlyPlayed('tanya_laugh.wav');
             expect(elements.installPrompt.classList.contains('visible')).toBe(true);
-            jest.useRealTimers();
+        });
+
+        test('should show install prompt only once per install offer', () => {
+            window.matchMedia = jest.fn().mockReturnValue({ matches: false });
+            setupInstallPrompt();
+
+            const mockEvent = {
+                preventDefault: jest.fn(),
+            };
+            window.dispatchEvent(Object.assign(new Event('beforeinstallprompt'), mockEvent));
+
+            state.recentlyPlayed = ['a.wav', 'b.wav', 'c.wav'];
+            showInstallPromptAfterPlays();
+            expect(elements.installPrompt.classList.contains('visible')).toBe(true);
+
+            hideInstallPrompt();
+            state.recentlyPlayed = ['d.wav', 'a.wav', 'b.wav', 'c.wav'];
+            showInstallPromptAfterPlays();
+            expect(elements.installPrompt.classList.contains('visible')).toBe(false);
+        });
+
+        test('should not show install prompt after plays if install was already handled', () => {
+            window.matchMedia = jest.fn().mockReturnValue({ matches: false });
+            setupInstallPrompt();
+
+            const mockEvent = {
+                preventDefault: jest.fn(),
+            };
+            window.dispatchEvent(Object.assign(new Event('beforeinstallprompt'), mockEvent));
+
+            // Install handled from the header button before enough plays
+            state.deferredInstallPrompt = null;
+            state.recentlyPlayed = ['a.wav', 'b.wav', 'c.wav'];
+            showInstallPromptAfterPlays();
+
+            expect(elements.installPrompt.classList.contains('visible')).toBe(false);
         });
 
         test('should hold install prompt until the mission briefing closes', async () => {
-            jest.useFakeTimers();
             window.matchMedia = jest.fn().mockReturnValue({ matches: false });
             setupInstallPrompt();
 
@@ -190,7 +247,8 @@ describe('Install Functions', () => {
                 preventDefault: jest.fn(),
             };
             window.dispatchEvent(Object.assign(new Event('beforeinstallprompt'), mockEvent));
-            jest.advanceTimersByTime(2100);
+            state.recentlyPlayed = ['a.wav', 'b.wav', 'c.wav'];
+            showInstallPromptAfterPlays();
 
             // Held while the briefing is open
             expect(elements.installPrompt.classList.contains('visible')).toBe(false);
@@ -206,11 +264,9 @@ describe('Install Functions', () => {
 
             expect(elements.installPrompt.classList.contains('visible')).toBe(true);
             other.remove();
-            jest.useRealTimers();
         });
 
         test('should not show held install prompt if install was already handled', async () => {
-            jest.useFakeTimers();
             window.matchMedia = jest.fn().mockReturnValue({ matches: false });
             setupInstallPrompt();
 
@@ -222,7 +278,8 @@ describe('Install Functions', () => {
                 preventDefault: jest.fn(),
             };
             window.dispatchEvent(Object.assign(new Event('beforeinstallprompt'), mockEvent));
-            jest.advanceTimersByTime(2100);
+            state.recentlyPlayed = ['a.wav', 'b.wav', 'c.wav'];
+            showInstallPromptAfterPlays();
 
             // Install handled from the header button while the briefing was open
             state.deferredInstallPrompt = null;
@@ -230,11 +287,9 @@ describe('Install Functions', () => {
             await Promise.resolve();
 
             expect(elements.installPrompt.classList.contains('visible')).toBe(false);
-            jest.useRealTimers();
         });
 
         test('should not show install prompt when recently dismissed', () => {
-            jest.useFakeTimers();
             window.matchMedia = jest.fn().mockReturnValue({ matches: false });
             // Set dismissed timestamp to recent (less than 7 days ago)
             localStorage.setItem('installPromptDismissed', Date.now().toString());
@@ -245,12 +300,11 @@ describe('Install Functions', () => {
             };
             window.dispatchEvent(Object.assign(new Event('beforeinstallprompt'), mockEvent));
 
-            // Fast-forward past the 2000ms delay
-            jest.advanceTimersByTime(2100);
+            state.recentlyPlayed = ['a.wav', 'b.wav', 'c.wav'];
+            showInstallPromptAfterPlays();
 
             // Should NOT show because it was recently dismissed
             expect(elements.installPrompt.classList.contains('visible')).toBe(false);
-            jest.useRealTimers();
         });
 
         test('should handle modal install button click', async () => {
