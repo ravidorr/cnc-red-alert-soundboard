@@ -271,6 +271,9 @@ describe('Install Functions', () => {
 
             expect(localStorage.getItem('installPromptDismissed')).not.toBeNull();
             expect(elements.installPrompt.classList.contains('visible')).toBe(false);
+            const toasts = document.querySelectorAll('.toast-info');
+            expect(toasts.length).toBe(1);
+            expect(toasts[0].textContent).toContain('INSTALL button in the header');
         });
 
         test('should handle background click on install prompt', () => {
