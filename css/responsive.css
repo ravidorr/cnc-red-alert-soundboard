@@ -88,11 +88,7 @@
         height: 20px;
     }
 
-    /* Hide text on install button for mobile, keep icon only */
-    .btn-install-header .install-text {
-        display: none;
-    }
-
+    /* Keep the INSTALL label visible on mobile so the icon is recognizable */
     .btn-install-header {
         flex: 0 0 auto;
         min-width: 44px;
