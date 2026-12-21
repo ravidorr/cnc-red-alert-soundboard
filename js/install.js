@@ -7,6 +7,7 @@ import { shouldShowInstallPrompt, createFocusTrap } from './utils.js';
 import { showToast } from './ui.js';
 import { VERSION } from './version.js';
 import { trackEvent, getDisplayMode } from './analytics.js';
+import { hasSeenOnboarding } from './onboarding.js';
 
 // Track the element that triggered the modal for focus return
 let previouslyFocusedElement = null;
@@ -137,6 +138,11 @@ export async function triggerInstall(promptSource = null) {
 export function showInstallPromptAfterPlays() {
     if (!installPromptPending || !state.deferredInstallPrompt
         || state.recentlyPlayed.length < SOUNDS_PLAYED_BEFORE_INSTALL_PROMPT) {
+        return;
+    }
+    // The mission briefing is scheduled shortly after load and not mounted yet.
+    // Stay pending so the next play retries once the briefing exists or is seen.
+    if (!hasSeenOnboarding(localStorage) && !document.getElementById('onboarding-tooltip')) {
         return;
     }
     installPromptPending = false;

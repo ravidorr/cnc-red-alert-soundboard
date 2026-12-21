@@ -20,6 +20,7 @@ import {
     showInstallPromptAfterPlays,
 } from '../js/install.js';
 import { addToRecentlyPlayed } from '../js/recently-played.js';
+import { markOnboardingSeen } from '../js/onboarding.js';
 
 describe('Install Functions', () => {
     beforeEach(() => {
@@ -27,6 +28,8 @@ describe('Install Functions', () => {
         resetState(state);
         resetElements(elements);
         localStorage.clear();
+        // Most install tests run after the mission briefing has been acknowledged
+        markOnboardingSeen(localStorage);
     });
 
     describe('showInstallPrompt / hideInstallPrompt', () => {
@@ -233,6 +236,28 @@ describe('Install Functions', () => {
             showInstallPromptAfterPlays();
 
             expect(elements.installPrompt.classList.contains('visible')).toBe(false);
+        });
+
+        test('should wait for the scheduled mission briefing before showing the install prompt', () => {
+            window.matchMedia = jest.fn().mockReturnValue({ matches: false });
+            // Briefing not yet acknowledged
+            localStorage.clear();
+            setupInstallPrompt();
+
+            const mockEvent = {
+                preventDefault: jest.fn(),
+            };
+            window.dispatchEvent(Object.assign(new Event('beforeinstallprompt'), mockEvent));
+
+            // Threshold reached before the briefing is mounted: stay pending
+            state.recentlyPlayed = ['a.wav', 'b.wav', 'c.wav'];
+            showInstallPromptAfterPlays();
+            expect(elements.installPrompt.classList.contains('visible')).toBe(false);
+
+            // Once the briefing is acknowledged, the next play opens the modal
+            markOnboardingSeen(localStorage);
+            showInstallPromptAfterPlays();
+            expect(elements.installPrompt.classList.contains('visible')).toBe(true);
         });
 
         test('should hold install prompt until the mission briefing closes', async () => {
