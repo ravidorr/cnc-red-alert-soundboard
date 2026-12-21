@@ -58,6 +58,7 @@ export function setupInstallPrompt() {
     elements.btnDismiss.addEventListener('click', () => {
         localStorage.setItem('installPromptDismissed', Date.now().toString());
         hideInstallPrompt();
+        showToast('STANDING BY. Install any time from the INSTALL button in the header.', 'info');
     });
 
     // Close on background click

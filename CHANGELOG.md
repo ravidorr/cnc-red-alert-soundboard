@@ -4,6 +4,14 @@ All notable changes to the C&C Red Alert Soundboard are documented here. The
 format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project uses [Semantic Versioning](https://semver.org/).
 
+## [3.2.37] - 2026-12-21
+
+### Added
+
+- Clicking Dismiss on the install prompt now shows a toast that points to the
+  INSTALL button in the header, so visitors know they can still install the
+  app later.
+
 ## [3.2.36] - 2026-12-21
 
 ### Changed
