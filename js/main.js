@@ -9,7 +9,7 @@ import { renderRecentlyPlayedSection, loadRecentlyPlayed } from './recently-play
 import { loadFavorites } from './favorites.js';
 import { setupAudioPlayer, checkUrlHash, playRandomSound } from './audio.js';
 import { elements, state } from './state.js';
-import { setupInstallPrompt, registerServiceWorker } from './install.js';
+import { setupInstallPrompt, registerServiceWorker, markBriefingStepDone } from './install.js';
 import { setupEventListeners } from './events.js';
 import { showOnboardingTooltip } from './onboarding.js';
 import { initSidebarAccessibility, setupViewportListener } from './mobile.js';
@@ -146,6 +146,7 @@ function init() {
     // Show onboarding tooltip for first-time users (after a short delay)
     setTimeout(() => {
         showOnboardingTooltip();
+        markBriefingStepDone();
     }, 1500);
 }
 

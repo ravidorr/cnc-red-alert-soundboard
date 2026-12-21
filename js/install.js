@@ -14,6 +14,20 @@ let previouslyFocusedElement = null;
 // Whether an install came from the in-app prompt rather than the browser's own install UI
 let installStartedInApp = false;
 
+// Number of recently played sounds needed before the install modal is offered
+const SOUNDS_PLAYED_BEFORE_INSTALL_PROMPT = 3;
+
+// Whether the install modal is waiting for the visitor to play enough sounds
+let installPromptPending = false;
+
+// Whether the scheduled mission briefing step has run (shown, skipped or not needed)
+let briefingStepDone = false;
+
+// Called once init has shown, or skipped, the mission briefing
+export function markBriefingStepDone(done = true) {
+    briefingStepDone = done;
+}
+
 // Setup PWA install prompt
 export function setupInstallPrompt() {
     // Check if already installed
@@ -33,12 +47,8 @@ export function setupInstallPrompt() {
         // Show the header install button
         showInstallButton();
 
-        // Show modal prompt after delay (only if not dismissed recently)
-        if (shouldShowInstallPrompt(localStorage, 7)) {
-            setTimeout(() => {
-                showInstallPromptAfterBriefing();
-            }, 2000);
-        }
+        // Show modal prompt once enough sounds are played (only if not dismissed recently)
+        installPromptPending = shouldShowInstallPrompt(localStorage, 7);
     });
 
     // Handle modal install button click
@@ -128,6 +138,22 @@ export async function triggerInstall(promptSource = null) {
     state.deferredInstallPrompt = null;
     hideInstallPrompt();
     hideInstallButton();
+}
+
+// Show the install modal once the visitor has played enough sounds.
+// Called after each play updates the recently played list.
+export function showInstallPromptAfterPlays() {
+    if (!installPromptPending || !state.deferredInstallPrompt
+        || state.recentlyPlayed.length < SOUNDS_PLAYED_BEFORE_INSTALL_PROMPT) {
+        return;
+    }
+    // The mission briefing is scheduled shortly after load and not mounted yet.
+    // Stay pending so the next play retries once the briefing step has run.
+    if (!briefingStepDone) {
+        return;
+    }
+    installPromptPending = false;
+    showInstallPromptAfterBriefing();
 }
 
 // Hold the install modal while the mission briefing is open, so it doesn't

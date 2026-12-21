@@ -4,6 +4,16 @@ All notable changes to the C&C Red Alert Soundboard are documented here. The
 format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project uses [Semantic Versioning](https://semver.org/).
 
+## [3.2.38] - 2026-12-21
+
+### Changed
+
+- The install modal now opens once a visitor has played 3 sounds, using the
+  recently played list, instead of 2 seconds after the browser allows install.
+  Visitors see the offer after they've used the soundboard, not on arrival.
+  Until the scheduled mission briefing step has run, the offer waits for the next
+  play so it never opens before or behind the briefing.
+
 ## [3.2.37] - 2026-12-21
 
 ### Added

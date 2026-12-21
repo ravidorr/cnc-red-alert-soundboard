@@ -11,6 +11,7 @@ import {
     isFavorite,
 } from './utils.js';
 import { renderNavigation } from './navigation.js';
+import { showInstallPromptAfterPlays } from './install.js';
 
 // Load recently played from localStorage (wrapper for DOM context)
 export function loadRecentlyPlayed() {
@@ -28,6 +29,7 @@ export function addToRecentlyPlayed(soundFile) {
     saveRecentlyPlayed();
     renderRecentlyPlayedSection();
     renderNavigation(); // Update nav item count
+    showInstallPromptAfterPlays();
 }
 
 // Render the recently played section
