@@ -11,6 +11,9 @@ this project uses [Semantic Versioning](https://semver.org/).
 - The header Install button now keeps its INSTALL label on screens 768px wide
   or narrower, instead of showing only the download icon. Visitors who dismiss
   the install offer can recognize the button as the way to install later.
+  The search field's minimum width drops from 150px to 120px on those screens so
+  the labeled button stays on one row at 360px instead of wrapping out of the
+  fixed-height header.
 
 ## [3.2.35] - 2026-12-21
 
