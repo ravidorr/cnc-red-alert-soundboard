@@ -18,9 +18,9 @@ import {
     hideUpdateNotification,
     getSwRegistration,
     showInstallPromptAfterPlays,
+    markBriefingStepDone,
 } from '../js/install.js';
 import { addToRecentlyPlayed } from '../js/recently-played.js';
-import { markOnboardingSeen } from '../js/onboarding.js';
 
 describe('Install Functions', () => {
     beforeEach(() => {
@@ -28,8 +28,8 @@ describe('Install Functions', () => {
         resetState(state);
         resetElements(elements);
         localStorage.clear();
-        // Most install tests run after the mission briefing has been acknowledged
-        markOnboardingSeen(localStorage);
+        // Most install tests run after the mission briefing step has finished
+        markBriefingStepDone(true);
     });
 
     describe('showInstallPrompt / hideInstallPrompt', () => {
@@ -238,10 +238,9 @@ describe('Install Functions', () => {
             expect(elements.installPrompt.classList.contains('visible')).toBe(false);
         });
 
-        test('should wait for the scheduled mission briefing before showing the install prompt', () => {
+        test('should wait for the scheduled mission briefing step before showing the install prompt', () => {
             window.matchMedia = jest.fn().mockReturnValue({ matches: false });
-            // Briefing not yet acknowledged
-            localStorage.clear();
+            markBriefingStepDone(false);
             setupInstallPrompt();
 
             const mockEvent = {
@@ -249,13 +248,14 @@ describe('Install Functions', () => {
             };
             window.dispatchEvent(Object.assign(new Event('beforeinstallprompt'), mockEvent));
 
-            // Threshold reached before the briefing is mounted: stay pending
+            // Threshold reached before the briefing step has run: stay pending
             state.recentlyPlayed = ['a.wav', 'b.wav', 'c.wav'];
             showInstallPromptAfterPlays();
             expect(elements.installPrompt.classList.contains('visible')).toBe(false);
 
-            // Once the briefing is acknowledged, the next play opens the modal
-            markOnboardingSeen(localStorage);
+            // Even if the briefing then auto-dismisses without being acknowledged,
+            // the next play opens the modal
+            markBriefingStepDone();
             showInstallPromptAfterPlays();
             expect(elements.installPrompt.classList.contains('visible')).toBe(true);
         });

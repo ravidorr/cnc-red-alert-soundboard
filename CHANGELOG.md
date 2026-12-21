@@ -11,8 +11,8 @@ this project uses [Semantic Versioning](https://semver.org/).
 - The install modal now opens once a visitor has played 3 sounds, using the
   recently played list, instead of 2 seconds after the browser allows install.
   Visitors see the offer after they've used the soundboard, not on arrival.
-  If the mission briefing hasn't been shown or acknowledged yet, the offer waits
-  for the next play so it never opens behind the briefing.
+  Until the scheduled mission briefing step has run, the offer waits for the next
+  play so it never opens before or behind the briefing.
 
 ## [3.2.37] - 2026-12-21
 

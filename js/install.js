@@ -7,7 +7,6 @@ import { shouldShowInstallPrompt, createFocusTrap } from './utils.js';
 import { showToast } from './ui.js';
 import { VERSION } from './version.js';
 import { trackEvent, getDisplayMode } from './analytics.js';
-import { hasSeenOnboarding } from './onboarding.js';
 
 // Track the element that triggered the modal for focus return
 let previouslyFocusedElement = null;
@@ -20,6 +19,14 @@ const SOUNDS_PLAYED_BEFORE_INSTALL_PROMPT = 3;
 
 // Whether the install modal is waiting for the visitor to play enough sounds
 let installPromptPending = false;
+
+// Whether the scheduled mission briefing step has run (shown, skipped or not needed)
+let briefingStepDone = false;
+
+// Called once init has shown, or skipped, the mission briefing
+export function markBriefingStepDone(done = true) {
+    briefingStepDone = done;
+}
 
 // Setup PWA install prompt
 export function setupInstallPrompt() {
@@ -141,8 +148,8 @@ export function showInstallPromptAfterPlays() {
         return;
     }
     // The mission briefing is scheduled shortly after load and not mounted yet.
-    // Stay pending so the next play retries once the briefing exists or is seen.
-    if (!hasSeenOnboarding(localStorage) && !document.getElementById('onboarding-tooltip')) {
+    // Stay pending so the next play retries once the briefing step has run.
+    if (!briefingStepDone) {
         return;
     }
     installPromptPending = false;
