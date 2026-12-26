@@ -32,3 +32,6 @@ The release gate runs when a PR changes application code, `package.json`, or
 section in `CHANGELOG.md`. Documentation, tests, workflows, and tooling-only
 PRs do not require a version bump. Tagged releases (`vX.Y.Z`) must match
 `package.json` and have non-empty notes extracted from the changelog.
+
+After CI passes on `main`, the `tag-release` job creates the `vX.Y.Z` tag and
+GitHub release if that tag does not exist yet. No manual tagging is needed.
