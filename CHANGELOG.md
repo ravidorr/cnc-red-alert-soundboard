@@ -4,6 +4,18 @@ All notable changes to the C&C Red Alert Soundboard are documented here. The
 format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project uses [Semantic Versioning](https://semver.org/).
 
+## [3.2.41] - 2026-12-31
+
+### Security
+
+- Updated `glob` to 15.0.14, `minimatch` to 11.0.26, `js-yaml` to 3.15.3 and `ws`
+  to 8.23.4 to resolve Dependabot alerts.
+
+### Removed
+
+- Removed the unused `htmlhint` development dependency and `.htmlhintrc`. Its
+  command fails with `glob` 15, and HTML linting already runs `html-validate`.
+
 ## [3.2.40] - 2026-12-31
 
 ### Security
