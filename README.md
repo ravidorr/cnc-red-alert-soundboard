@@ -139,7 +139,7 @@ npm install
 | `npm run lint` | Run all linters |
 | `npm run lint:js` | Run ESLint |
 | `npm run lint:css` | Run Stylelint |
-| `npm run lint:html` | Run HTMLHint |
+| `npm run lint:html` | Run html-validate |
 | `npm run lint:md` | Run Markdown linting |
 | `npm run lint:fix` | Auto-fix linting issues |
 | `npm run build:css` | Build CSS bundle from modular files |
