@@ -4,6 +4,13 @@ All notable changes to the C&C Red Alert Soundboard are documented here. The
 format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project uses [Semantic Versioning](https://semver.org/).
 
+## [3.2.40] - 2026-12-31
+
+### Security
+
+- Updated the `minimatch` override to 11.0.25 to resolve a Dependabot alert.
+  Dev tooling only, so the shipped app is unaffected.
+
 ## [3.2.39] - 2026-12-26
 
 ### Changed
