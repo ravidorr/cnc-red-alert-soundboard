@@ -4,7 +4,7 @@
     "url": "https://github.com/sponsors/ravidorr"
   },
   "name": "cnc-red-alert-soundboard",
-  "version": "3.2.42",
+  "version": "3.2.43",
   "description": "Command & Conquer Red Alert Soundboard PWA",
   "type": "module",
   "main": "js/main.js",
@@ -47,7 +47,7 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@fontsource/share-tech-mono": "5.3.1",
-    "@fontsource/vt323": "5.3.1",
+    "@fontsource/vt323": "6.0.2",
     "@storybook/html-vite": "11.1.2",
     "@types/jest": "30.0.0",
     "@types/node": "26.6.12",

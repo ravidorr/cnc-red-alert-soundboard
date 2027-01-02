@@ -4,6 +4,13 @@ All notable changes to the C&C Red Alert Soundboard are documented here. The
 format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project uses [Semantic Versioning](https://semver.org/).
 
+## [3.2.43] - 2027-01-02
+
+### Changed
+
+- Updated `@fontsource/vt323` to 6.0.2 (Dependabot PR #84) and rebuilt the
+  shipped VT323 font file from it.
+
 ## [3.2.42] - 2027-01-02
 
 ### Changed
