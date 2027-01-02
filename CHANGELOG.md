@@ -4,6 +4,15 @@ All notable changes to the C&C Red Alert Soundboard are documented here. The
 format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project uses [Semantic Versioning](https://semver.org/).
 
+## [3.2.42] - 2027-01-02
+
+### Changed
+
+- Updated dev dependencies from Dependabot PR #83: `@storybook/html-vite` and
+  `storybook` to 11.1.2, `stylelint` to 18.3.0, `ts-jest` to 29.4.16,
+  `typescript-eslint` to 8.79.0 and `vite` to 8.4.6. Dev tooling only, so the
+  shipped app is unaffected.
+
 ## [3.2.41] - 2026-12-31
 
 ### Security
