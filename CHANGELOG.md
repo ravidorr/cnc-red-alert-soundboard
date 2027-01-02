@@ -4,6 +4,13 @@ All notable changes to the C&C Red Alert Soundboard are documented here. The
 format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project uses [Semantic Versioning](https://semver.org/).
 
+## [3.2.44] - 2027-01-02
+
+### Changed
+
+- Updated `@fontsource/share-tech-mono` to 6.0.0 (Dependabot PR #85) and rebuilt
+  the shipped Share Tech Mono font file from it.
+
 ## [3.2.43] - 2027-01-02
 
 ### Changed
